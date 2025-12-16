@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIIIC Bazaar | Snack Stop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --pastel-pink: #ffd6e7;
+            --pastel-yellow: #fff9c4;
+            --pastel-blue: #bbdefb;
+            --pastel-green: #c8e6c9;
+            --accent-orange: #ffab91;
+            --accent-purple: #d1c4e9;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        body {
+            background-color: var(--pastel-yellow);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(var(--pastel-pink) 2px, transparent 2px),
+                radial-gradient(var(--pastel-blue) 2px, transparent 2px);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            animation: bgMove 30s linear infinite;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0 0, 30px 30px; }
+            100% { background-position: 60px 60px, 90px 90px; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "✨";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 24px;
+            animation: twinkle 2s infinite;
+        }
+
+        header::after {
+            content: "🚲";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 24px;
+            animation: bounce 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .main-headline {
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .highlight {
+            background-color: var(--pastel-pink);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .menu-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .item-image {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .donut-img {
+            background-color: var(--pastel-pink);
+            background-image: url('donut.jpeg');
+        }
+
+        .banana-img {
+            background-color: var(--pastel-yellow);
+            background-image: url('pisang.jpeg');
+        }
+
+        .jelly-img {
+            background-color: var(--pastel-blue);
+            background-image: url('ice jelly.jpeg');
+        }
+
+        .item-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent-orange);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-content {
+            padding: 25px;
+        }
+
+        .item-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .item-desc {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .price-tag {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--pastel-green);
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #2e7d32;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .currency {
+            font-size: 1.8rem;
+            margin-right: 5px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .cta-heading {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-purple));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 171, 145, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 171, 145, 0.4);
+        }
+
+        .order-btn:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+        }
+
+        .student-crew {
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .surprise-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            animation: popupAppear 0.5s ease;
+        }
+
+        @keyframes popupAppear {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .popup-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .popup-content p {
+            margin-bottom: 25px;
+            color: var(--text-light);
+        }
+
+        .close-popup {
+            background-color: var(--pastel-blue);
+            color: var(--text-dark);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cycling-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            font-size: 2rem;
+            animation: moveIcons 10s linear infinite;
+        }
+
+        @keyframes moveIcons {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(100px); }
+        }
+
+        @media (max-width: 768px) {
+            .menu-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .main-headline {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">VIIIC BAZAAR</div>
+            <p class="tagline">Fuel for your adventures! Snacks made by students, for students.</p>
+            <h1 class="main-headline">Grab a <span class="highlight">yummy snack</span> with friends!<br>Pure <span class="highlight">fresh morning energy</span> in every bite.</h1>
+        </header>
+
+        <section class="menu-section">
+            <div class="menu-item">
+                <div class="item-image donut-img"></div>
+                <div class="item-badge">Sweet & Fluffy</div>
+                <div class="item-content">
+                    <h2 class="item-title">Donuts</h2>
+                    <p class="item-desc">Freshly made, soft & fluffy with colorful sprinkles. Perfect sweet treat for your cycling break!</p>
+                    <div class="price-tag">
+                        <span class="currency">¥</span>
+                        <span class="price">1.5</span>
+                        <span class="original-price">Rp3.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image banana-img"></div>
+                <div class="item-badge">Crunchy & Sweet</div>
+                <div class="item-content">
+                    <h2 class="item-title">Crispy Banana</h2>
+                    <p class="item-desc">Golden crispy outside, sweet banana inside. The ultimate snack for that energy boost!</p>
+                    <div class="price-tag">
+                        <span class="currency">¥</span>
+                        <span class="price">1.5</span>
+                        <span class="original-price">Rp3.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image jelly-img"></div>
+                <div class="item-badge">Refreshing & Fun</div>
+                <div class="item-content">
+                    <h2 class="item-title">Jelly Drinks</h2>
+                    <p class="item-desc">Cool, fruity jelly in a refreshing drink. Quench your thirst in the most fun way possible!</p>
+                    <div class="price-tag">
+                        <span class="currency">¥</span>
+                        <span class="price">1.5</span>
+                        <span class="original-price">Rp3.000</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cycling-icons">
+            <span>🚴‍♀️</span>
+            <span>🌞</span>
+            <span>🍩</span>
+            <span>🚴‍♂️</span>
+            <span>🍌</span>
+        </div>
+
+        <section class="cta-section">
+            <h2 class="cta-heading">Ready to munch? Let's gooo! ✨</h2>
+            <button class="order-btn" id="orderBtn">
+                <i class="fas fa-bicycle"></i>
+                Grab Your Snack Now!
+            </button>
+            <p style="margin-top: 20px; color: var(--text-light);">All items just <strong>¥1.5</strong> each! Best deal ever!</p>
+        </section>
+
+        <footer>
+            <p>Class VIIIC Bazaar • Made with ❤️ by students, for students</p>
+            <p class="student-crew">"Fueling your adventures, one snack at a time!"</p>
+            <p style="margin-top: 15px;">📍 School courtyard • 🕐 08:00 PM - 11:30 PM</p>
+        </footer>
+    </div>
+
+    <!-- Surprise Popup -->
+    <div class="surprise-popup" id="surprisePopup">
+        <div class="popup-content">
+            <h3>Yay! You're awesome! 🎉</h3>
+            <p>Thanks for checking out our bazaar! Show this message at our stall to get a <strong>free sticker</strong> with your order!</p>
+            <p>Ride safe, snack happy! 🚴‍♀️🍩</p>
+            <button class="close-popup" id="closePopup">Awesome, thanks!</button>
+        </div>
+    </div>
+
+    <script>
+        // Interactive button with surprise popup
+        document.getElementById('orderBtn').addEventListener('click', function() {
+            // Button animation
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Ordering...';
+            this.style.backgroundColor = '#c8e6c9';
+            
+            // Show surprise popup after short delay
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-check"></i> Order Placed!';
+                this.style.backgroundColor = '#bbdefb';
+                
+                // Show popup
+                document.getElementById('surprisePopup').style.display = 'flex';
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-bicycle"></i> Grab Your Snack Now!';
+                    this.style.background = 'linear-gradient(135deg, #ffab91, #d1c4e9)';
+                }, 2000);
+            }, 500);
+        });
+
+        // Close popup
+        document.getElementById('closePopup').addEventListener('click', function() {
+            document.getElementById('surprisePopup').style.display = 'none';
+        });
+
+        // Menu item hover effects
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const badge = this.querySelector('.item-badge');
+                if (badge) {
+                    badge.style.transform = 'scale(1.1) rotate(5deg)';
+                    badge.style.transition = 'transform 0.3s ease';
+                }
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                const badge = this.querySelector('.item-badge');
+                if (badge) {
+                    badge.style.transform = 'scale(1) rotate(0deg)';
+                }
+            });
+        });
+
+        // Add some fun text animation to headline
+        const headline = document.querySelector('.main-headline');
+        headline.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.02)';
+            this.style.transition = 'transform 0.3s ease';
+        });
+        
+        headline.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+        });
+
+        // Cycling icons animation speed increase on hover
+        const cyclingIcons = document.querySelector('.cycling-icons');
+        cyclingIcons.addEventListener('mouseenter', function() {
+            this.style.animationDuration = '5s';
+        });
+        
+        cyclingIcons.addEventListener('mouseleave', function() {
+            this.style.animationDuration = '10s';
+        });
+    </script>
+</body>
+</html>
